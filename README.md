@@ -3,7 +3,7 @@
   <h1>Atlas</h1>
   <p><strong>A keyboard launcher for macOS with a full file browser built in.</strong></p>
   <p>
-    <a href="https://github.com/anishsgoel/sol/actions/workflows/tests.yml"><img src="https://github.com/anishsgoel/sol/actions/workflows/tests.yml/badge.svg?branch=main" alt="Test status" /></a>
+    <a href="https://github.com/anishsgoel/atlas/actions/workflows/tests.yml"><img src="https://github.com/anishsgoel/atlas/actions/workflows/tests.yml/badge.svg?branch=main" alt="Test status" /></a>
     <img src="https://img.shields.io/badge/macOS-14%2B-black" alt="macOS 14 or later" />
     <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-black" alt="MIT license" /></a>
   </p>
@@ -61,7 +61,7 @@ Elsewhere, `⌥⌘V` opens clipboard history, `⇧⌘Space` opens the scratchpad
 There is no download yet, so Atlas has to be built from source. You need macOS 14 or later, Xcode with an Apple Development certificate (a free Apple ID works), Node, [Bun](https://bun.sh) and CocoaPods.
 
 ```sh
-git clone https://github.com/anishsgoel/sol.git atlas
+git clone https://github.com/anishsgoel/atlas.git
 cd atlas
 scripts/install.sh
 ```
