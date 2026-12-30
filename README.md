@@ -56,9 +56,21 @@ Open Atlas with `⌥Space` (you can change this in Settings), then press `Space`
 
 Elsewhere, `⌥⌘V` opens clipboard history, `⇧⌘Space` opens the scratchpad, and `⌃⌥` with an arrow key snaps the current window.
 
+## Install
+
+Paste this into Terminal:
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/anishsgoel/atlas/main/scripts/get.sh | sh
+```
+
+It needs a Mac with Apple silicon (M1 or later) and macOS 14 or later. [The script](scripts/get.sh) downloads the latest release, checks its signature and puts Atlas in `/Applications`. Run it again to update. Atlas is not notarized by Apple, so a copy of `Atlas.zip` downloaded in a browser will be blocked the first time you open it.
+
+Window management and pasting need Accessibility access, under System Settings → Privacy & Security.
+
 ## Build it
 
-There is no download yet, so Atlas has to be built from source. You need macOS 14 or later, Xcode with an Apple Development certificate (a free Apple ID works), Node, [Bun](https://bun.sh) and CocoaPods.
+You need macOS 14 or later, Xcode with an Apple Development certificate (a free Apple ID works), Node, [Bun](https://bun.sh) and CocoaPods.
 
 ```sh
 git clone https://github.com/anishsgoel/atlas.git
@@ -66,7 +78,7 @@ cd atlas
 scripts/install.sh
 ```
 
-The script builds and signs Atlas, installs it in `/Applications` and opens it. Window management and pasting need Accessibility access, under System Settings → Privacy & Security.
+The script builds and signs Atlas, installs it in `/Applications` and opens it.
 
 Settings are kept in `~/.config/sol`, the same place Sol uses, so don't run both at once.
 
