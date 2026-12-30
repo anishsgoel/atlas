@@ -174,7 +174,7 @@ export const OnboardingWidget: FC<Props> = observer(({ style }) => {
 							<Text className="flex-1 text-right text">Clipboard Manager</Text>
 							<View className="flex-1 flex-row items-center gap-1">
 								<Key symbol="⌘" className="ml-2" />
-								<Key symbol="⇧" className="ml-1" />
+								<Key symbol="⌥" className="ml-1" />
 								<Key symbol="V" className="ml-1" />
 							</View>
 						</View>
