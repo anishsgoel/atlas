@@ -8,14 +8,18 @@ permissions:
   contents: read
 
 jobs:
-  test:
-    runs-on: macos-latest
-    timeout-minutes: 15
+  javascript:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2
       - run: bun install --frozen-lockfile
-      - name: JavaScript tests
-        run: bun test src tests
-      - name: Native file browser tests
-        run: tests/file-browser/run.sh
+      - run: bun test src tests
+
+  native:
+    runs-on: macos-15
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: tests/file-browser/run.sh
