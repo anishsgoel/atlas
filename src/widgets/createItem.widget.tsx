@@ -212,7 +212,7 @@ export const CreateItemWidget: FC<Props> = observer(({ style }) => {
 					</View>
 				</View>
 			)}
-			<View className="border-t border-lightBorder dark:border-darkBorder items-end px-3 py-2 bg-gray-100 dark:bg-neutral-700">
+			<View className="border-t border-lightBorder dark:border-darkBorder items-end px-3 py-2 bg-gray-100 dark:bg-transparent">
 				<SolButton title={isEditing ? "Update" : "Create"} onPress={commit} />
 			</View>
 		</View>

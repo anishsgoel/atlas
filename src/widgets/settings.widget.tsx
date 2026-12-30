@@ -26,7 +26,7 @@ export const SettingsWidget: FC = observer(() => {
 	return (
 		<View className="flex-1 flex-row">
 			<Sidebar setSelected={setSelected as any} selected={selected} />
-			<View className="flex-1 h-full bg-neutral-100 dark:bg-neutral-800">
+			<View className="flex-1 h-full bg-neutral-100 dark:bg-transparent">
 				{selected === "GENERAL" && <General />}
 				{selected === "ITEMS" && <Items />}
 				{selected === "TRANSLATE" && <Translate />}
