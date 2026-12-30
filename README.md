@@ -1,10 +1,31 @@
-# Atlas
+<div align="center">
+  <img src="macos/sol-macOS/Assets.xcassets/AppIcon.appiconset/icon_128@2x.png" width="128" alt="Atlas icon: a globe on a dark tile" />
+  <h1>Atlas</h1>
+  <p><strong>A keyboard launcher for macOS with a full file browser built in.</strong></p>
+  <p>
+    <a href="https://github.com/anishsgoel/sol/actions/workflows/tests.yml"><img src="https://github.com/anishsgoel/sol/actions/workflows/tests.yml/badge.svg?branch=main" alt="Test status" /></a>
+    <img src="https://img.shields.io/badge/macOS-14%2B-black" alt="macOS 14 or later" />
+    <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-black" alt="MIT license" /></a>
+  </p>
+</div>
 
-A personal fork of [Sol](https://github.com/ospfranco/sol) with a full file browser. Auto-updates and crash reporting are removed. Settings are still read from `~/.config/sol`.
+Atlas finds, previews and organizes files without leaving the keyboard. It is a personal fork of [Sol](https://github.com/ospfranco/sol) by Oscar Franco, which provides the launcher it is built on.
 
-## Files
+## What Atlas adds to Sol
 
-Press space in the empty bar to search files. A `'` appears; delete it to go back.
+- **File browser.** Search by name with typo tolerance, search by contents or Finder tag, or walk through folders with the arrow keys.
+- **File actions.** Quick Look, Open With, rename, move, copy, duplicate, AirDrop and more, for one file or several.
+- **Careful by design.** Nothing is ever overwritten, the last change can be undone, and moving to the Trash always asks first.
+- **Its own file index.** A SQLite index that follows changes on disk and stays on your Mac.
+- **Granola command.** Start a new [Granola](https://www.granola.ai) meeting note from the launcher.
+- **Fixes.** Shortcuts work from the first launch, and clipboard history skips items that password managers mark as private.
+- **Less in the background.** Sol's automatic updates and crash reporting are removed.
+
+From Sol, it also has app search, clipboard history, window management, calendar, a calculator, an emoji picker, a scratchpad, translation and custom scripts.
+
+## Using it
+
+Open Atlas with `⌥Space` (you can change this in Settings), then press `Space` again to search files. A `'` appears; delete it to go back.
 
 | Type | To |
 | --- | --- |
@@ -12,6 +33,9 @@ Press space in the empty bar to search files. A `'` appears; delete it to go bac
 | `'report .pdf`, `kind:folder` | narrow by extension or kind |
 | `'in:invoice`, `'tag:red` | search file contents or Finder tags |
 | `~/` or `/` | browse folders, then type to filter |
+
+<details>
+<summary><strong>File browser shortcuts</strong></summary>
 
 | Key | Does |
 | --- | --- |
@@ -28,123 +52,48 @@ Press space in the empty bar to search files. A `'` appears; delete it to go bac
 | `⌘Z` | undo the last file change |
 | `⌘S`, `⇧⌘.` | change sorting, show hidden files |
 
-Tests: `bun test src tests` and `tests/file-browser/run.sh`
+</details>
 
----
+Elsewhere, `⌥⌘V` opens clipboard history, `⇧⌘Space` opens the scratchpad, and `⌃⌥` with an arrow key snaps the current window.
 
-# Sol
+## Build it
 
-![Header](Header.jpg)
-
-<br/>
-<div align="center">
-  <a align="center" href="https://twitter.com/ospfranco">
-    <img src="https://img.shields.io/twitter/follow/ospfranco?label=Follow%20%40ospfranco&style=social" />
-  </a>
-</div>
-
-Sol is an open source app launcher, focused on ease of use and speed. It has minimal configuration and runs natively.
-
-[Visit official site](https://sol.ospfranco.com)
-
-## Download
-
-Install via brew
-
-```
-brew install --cask sol
-```
-
-Or manually download the latest [release](https://github.com/ospfranco/sol/tree/main/releases).
-
-## Discord
-
-Join the Discord
-
-https://discord.gg/W9XmqCQCKP
-
-## Features
-
-- App search
-- Custom shortcuts
-- Google translate
-- Calendar
-- Show upcoming appointement in Menu Bar
-- Custom AppleScript commands
-- Custom links
-- Imports browser bookmarks
-- Window Manager
-- Emoji picker with emoji through [Emoji 17.0](https://unicode.org/Public/17.0.0/emoji/emoji-test.txt), macOS compatibility filtering, and a preferred skin tone
-- Clipboard manager
-- Notes Scratchpad
-- Retrieve Wi-Fi password
-- Show IP address
-- Start a google meet
-- Switch OS theme
-- Process killer
-- Generate NanoID
-- Generate UUID
-- Generate lorem ipsum
-- Format and paste JSON
-- Forward media keys to Spotify/Apple Music
-- Blacken Menu Bar
-- Quickly evaluate math operations
-- Script Runner
-- Symbolic Link Support
-
-## Emoji compatibility
-
-Sol keeps its macOS 14.0 minimum and shows only emoji supported by the installed macOS version.
-Newer entries carry a minimum macOS version in the bundled catalog:
-
-| Emoji additions | Minimum macOS |
-| --- | --- |
-| Through Emoji 15.0 | 14.0 (Sol's minimum) |
-| Emoji 15.1 | [14.4](https://support.apple.com/en-us/109035) |
-| Emoji 16.0 | [15.4](https://support.apple.com/en-us/120283) |
-| Emoji 17.0 | [26.4](https://support.apple.com/en-us/122868) |
-
-Version checks compare numeric components and accept later releases automatically; no annual compatibility update is required for existing entries.
-Unsupported emoji are excluded from browsing, search, and the seven-entry favorites row, but their saved usage counts are retained.
-When those emoji become supported after an OS upgrade, they participate in the normal top-seven favorites ranking.
-
-### Preferred skin tone
-
-Set the preferred skin tone under Settings → General → Emoji Skin Tone.
-Choose default yellow or one of five skin tones; the preference is saved as `emojiSkinTone` in `~/.config/sol/config.json`.
-
-Browsing, search, favorites, and insertion use the selected tone wherever Unicode defines a matching variant.
-Emoji without tone variants remain unchanged.
-Changing the preference preserves favorites and usage counts, which remain associated with the original default emoji.
-For multi-person emoji, the global preference applies the same tone to everyone where Unicode defines that variant; mixed tones and one-off overrides are not included.
-
-Tone variants follow their own minimum macOS version, which can be newer than the default emoji.
-For example, bunny-ear and wrestling emoji gained tones in Emoji 17.0 and require macOS 26.4 for those variants.
-When the preferred variant is unsupported, Sol keeps the supported default emoji available.
-
-## Contributing
-
-You need to set up your machine for macOS development with React Native. Basically you need to install:
-
-- Mise (https://mise.jdx.dev/)
-- Xcode
-- Cocoapods
-
-Follow any of the online tutorials to set up your machine for iOS/MacOS React Native development.
-
-Once you have everything installed run the following commands
+There is no download yet, so Atlas has to be built from source. You need macOS 14 or later, Xcode with an Apple Development certificate (a free Apple ID works), Node, [Bun](https://bun.sh) and CocoaPods.
 
 ```sh
-mise plugin add cocoapods
-# To enable hooks
-mise settings experimental=true
-# Will install all bun, ruby and run the installation of dependencies
-mise install
-
-# You can then run the app with
-bun macos
+git clone https://github.com/anishsgoel/sol.git atlas
+cd atlas
+scripts/install.sh
 ```
 
-## License
+The script builds and signs Atlas, installs it in `/Applications` and opens it. Window management and pasting need Accessibility access, under System Settings → Privacy & Security.
 
-MIT License
+Settings are kept in `~/.config/sol`, the same place Sol uses, so don't run both at once.
+
+## How it works
+
+The interface is React Native for macOS with MobX. The file features are written in Swift.
+
+| Part | Where |
+| --- | --- |
+| Reading what you type | [`src/lib/fileQuery.ts`](src/lib/fileQuery.ts) |
+| File browser state and keys | [`src/stores/files.store.ts`](src/stores/files.store.ts) |
+| File index and change tracking | [`FileSearchIndex.swift`](macos/sol-macOS/lib/FileSearchIndex.swift), [`FileSearchIndexer.swift`](macos/sol-macOS/lib/FileSearchIndexer.swift) |
+| Matching and ranking | [`FileMatcher.swift`](macos/sol-macOS/lib/FileMatcher.swift) |
+| Contents and tag search | [`SpotlightSearch.swift`](macos/sol-macOS/lib/SpotlightSearch.swift) |
+| Move, copy, rename, undo | [`FileOperations.swift`](macos/sol-macOS/lib/FileOperations.swift) |
+
+Run the tests with:
+
+```sh
+bun test src tests
+tests/file-browser/run.sh
+```
+
+## Status
+
+A personal project in active development. Next up is searching the text inside screenshots and PDFs.
+
+## Credits and license
+
+Atlas is built on [Sol](https://github.com/ospfranco/sol), © 2024 Oscar Franco. If you want a finished launcher with downloads and updates, use Sol. Both are under the [MIT License](LICENSE).
