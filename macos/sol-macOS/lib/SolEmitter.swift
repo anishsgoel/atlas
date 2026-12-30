@@ -19,7 +19,9 @@ class SolEmitter {
   }
 
   // You can add more typesafety here if you want to
-  func keyDown(key: String?, keyCode: UInt16, meta: Bool, shift: Bool, control: Bool) {
+  func keyDown(
+    key: String?, keyCode: UInt16, meta: Bool, shift: Bool, control: Bool, alt: Bool = false
+  ) {
     dispatch(
       name: "keyDown",
       body: [
@@ -28,6 +30,7 @@ class SolEmitter {
         "meta": meta,
         "shift": shift,
         "control": control,
+        "alt": alt,
       ])
   }
 

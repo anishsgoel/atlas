@@ -120,7 +120,7 @@ export function createBaseItems(store: IRootStore) {
 		{
 			id: "settings",
 			iconImage: Assets.SettingsIcon,
-			name: "Sol Settings",
+			name: "Atlas Settings",
 			alias: "preferences",
 			type: ItemType.CONFIGURATION,
 			callback: () => {
@@ -442,15 +442,6 @@ export function createBaseItems(store: IRootStore) {
 			},
 		},
 		{
-			id: "check_for_updates",
-			icon: "🆙",
-			name: "Check for Sol updates",
-			type: ItemType.CONFIGURATION,
-			callback: () => {
-				solNative.checkForUpdates();
-			},
-		},
-		{
 			id: "clipboard_manager",
 			icon: "📋",
 			name: "Clipboard Manager",
@@ -614,6 +605,27 @@ export function createBaseItems(store: IRootStore) {
 			},
 		},
 		{
+			id: "start_granola_meeting",
+			IconComponent: (...props: any[]) => (
+				<FileIcon
+					{...props}
+					url="/Applications/Granola.app"
+					className="w-6 h-6"
+				/>
+			),
+			name: "Start Granola meeting",
+			alias: "record notes transcribe",
+			type: ItemType.CONFIGURATION,
+			callback: async () => {
+				try {
+					// Opens a new note and starts transcribing
+					await Linking.openURL("granola://new-document?creation_source=atlas");
+				} catch {
+					solNative.showToast("Could not open Granola", "error");
+				}
+			},
+		},
+		{
 			id: "generate_nano_id",
 			icon: "🍔",
 			name: "Generate Nano ID",
@@ -649,7 +661,7 @@ export function createBaseItems(store: IRootStore) {
 		{
 			id: "quit_sol",
 			icon: "💀",
-			name: "Quit/Exit Sol",
+			name: "Quit/Exit Atlas",
 			alias: "exit",
 			type: ItemType.CONFIGURATION,
 			callback: async () => {

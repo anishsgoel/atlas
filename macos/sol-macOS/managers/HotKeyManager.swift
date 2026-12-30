@@ -11,6 +11,11 @@ final class HotKeyManager {
   public var catchHorizontalArrowsPress = false
   public var catchVerticalArrowsPress = true
   public var catchEnterPress = true
+  /// Set while the file browser is open.
+  public var fileBrowserKeys: (left: Bool, right: Bool)?
+  // s, c, z, y, r, n and ".", which the file browser uses with command.
+  // Not delete: command-delete has to keep clearing the typed text.
+  private let fileBrowserCommandKeys: [UInt16] = [1, 8, 6, 16, 15, 45, 47]
   private var shiftPressed = false
   private var controlPressed = false
   private var f18Down = false
@@ -37,11 +42,16 @@ final class HotKeyManager {
       // 124 arrow right
       // 125 arrow down
       // 126 arrow up
-      if ($0.keyCode == 123 || $0.keyCode == 124)
-        && !self
-          .catchHorizontalArrowsPress
-      {
-        return $0
+      if $0.keyCode == 53 && QuickLookController.shared.isVisible {
+        QuickLookController.shared.close()
+        return nil
+      }
+
+      if $0.keyCode == 123 || $0.keyCode == 124 {
+        let isCaught =
+          self.fileBrowserKeys == nil
+          ? self.catchHorizontalArrowsPress : self.fileBrowserCatchesArrow($0)
+        if !isCaught { return $0 }
       }
 
       if ($0.keyCode == 125 || $0.keyCode == 126)
@@ -73,8 +83,16 @@ final class HotKeyManager {
         keyCode: $0.keyCode,
         meta: metaPressed,
         shift: shiftPressed,
-        control: controlPressed
+        control: controlPressed,
+        alt: $0.modifierFlags.contains(.option)
       )
+
+      // While typing a name these keep their usual text editing meaning
+      if self.fileBrowserKeys?.right == true && metaPressed
+        && self.fileBrowserCommandKeys.contains($0.keyCode)
+      {
+        return nil
+      }
 
       if self.handledKeys.contains($0.keyCode) {
         return nil
@@ -160,6 +178,16 @@ final class HotKeyManager {
 
       return $0
     }
+  }
+
+  /// Horizontal arrows only navigate when they'd do nothing useful in the text.
+  private func fileBrowserCatchesArrow(_ event: NSEvent) -> Bool {
+    guard let keys = fileBrowserKeys else { return false }
+    let modifiers = event.modifierFlags.intersection([.command, .option, .shift, .control])
+    if modifiers == .option { return keys.right }
+    guard modifiers.isEmpty, event.keyCode == 123 ? keys.left : keys.right else { return false }
+    guard let editor = event.window?.firstResponder as? NSTextView else { return true }
+    return editor.selectedRange() == NSRange(location: (editor.string as NSString).length, length: 0)
   }
 
   deinit {

@@ -13,6 +13,7 @@ import {
 	type ProcessesStore,
 	createProcessesStore,
 } from "stores/processes.store";
+import { createFilesStore, type FilesStore } from "stores/files.store";
 import { type EmojiStore, createEmojiStore } from "stores/emoji.store";
 import { type ScriptsStore, createScriptsStore } from "stores/scripts.store";
 
@@ -23,6 +24,7 @@ export interface IRootStore {
 	calendar: CalendarStore;
 	processes: ProcessesStore;
 	emoji: EmojiStore;
+	files: FilesStore;
 	scripts: ScriptsStore;
 	cleanUp: () => void;
 }
@@ -31,6 +33,7 @@ const createRootStore = (): IRootStore => {
 	const store: any = {};
 
 	store.ui = createUIStore(store);
+	store.files = createFilesStore(store);
 	store.clipboard = createClipboardStore(store);
 	store.keystroke = createKeystrokeStore(store);
 	store.calendar = createCalendarStore(store);
@@ -38,6 +41,7 @@ const createRootStore = (): IRootStore => {
 	store.scripts = createScriptsStore(store);
 	store.emoji = createEmojiStore(store);
 	(store as IRootStore).cleanUp = () => {
+		store.files.cleanUp();
 		store.ui.cleanUp();
 		store.calendar.cleanUp();
 		store.keystroke.cleanUp();

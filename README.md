@@ -1,3 +1,37 @@
+# Atlas
+
+A personal fork of [Sol](https://github.com/ospfranco/sol) with a full file browser. Auto-updates and crash reporting are removed. Settings are still read from `~/.config/sol`.
+
+## Files
+
+Press space in the empty bar to search files. A `'` appears; delete it to go back.
+
+| Type | To |
+| --- | --- |
+| `'report` | search names in your search folders (Spotlight if there are none) |
+| `'report .pdf`, `kind:folder` | narrow by extension or kind |
+| `'in:invoice`, `'tag:red` | search file contents or Finder tags |
+| `~/` or `/` | browse folders, then type to filter |
+
+| Key | Does |
+| --- | --- |
+| `⏎` | open a file or enter a folder |
+| `⌘⏎` or `⌘` click | show in Finder |
+| `→`, `←` | enter a folder or show a file's actions, go up |
+| `⌘↓`, `⌘↑` | enter a folder, go up |
+| `⇥` | all actions, including Move to Trash, which asks first |
+| `⌥↑`, `⌥↓` | collect a file, collect and move down |
+| `⌥→`, `⌥←` | act on collected files, drop the last one |
+| `⌘Y` | Quick Look |
+| `⌘C`, `⇧⌘C` | copy file, copy path |
+| `⌘R`, `⇧⌘N` | rename, new folder |
+| `⌘Z` | undo the last file change |
+| `⌘S`, `⇧⌘.` | change sorting, show hidden files |
+
+Tests: `bun test src tests` and `tests/file-browser/run.sh`
+
+---
+
 # Sol
 
 ![Header](Header.jpg)

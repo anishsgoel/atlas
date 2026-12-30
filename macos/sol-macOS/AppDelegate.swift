@@ -1,12 +1,10 @@
 import EventKit
 import Foundation
 import React_RCTAppDelegate
-import Sparkle
 
 @NSApplicationMain
 @objc
 class AppDelegate: RCTAppDelegate {
-  private var updaterController: SPUStandardUpdaterController!
   private var mediaKeyForwarder: MediaKeyForwarder!
   private let imagesPasteboardDirectory: URL = {
     let home = FileManager.default.homeDirectoryForCurrentUser
@@ -21,19 +19,6 @@ class AppDelegate: RCTAppDelegate {
     (.tiff, "tiff"),
   ]
   private let supportedImageFileExtensions = Set(["png", "jpg", "jpeg"])
-
-  override init() {
-    updaterController = SPUStandardUpdaterController(
-      startingUpdater: true,
-      updaterDelegate: nil,
-      userDriverDelegate: nil
-    )
-    super.init()
-  }
-
-  required init?(coder: NSCoder) {
-    fatalError("init(coder:) has not been implemented")
-  }
 
   override func bridgelessEnabled() -> Bool {
     return false
@@ -83,12 +68,6 @@ class AppDelegate: RCTAppDelegate {
     PanelManager.shared.showWindow()
   }
 
-  func checkForUpdates() {
-    DispatchQueue.main.async {
-      self.updaterController.checkForUpdates(self)
-    }
-  }
-
   func setupPasteboardListener() {
     createImagesPasteboardDirectoryIfNeeded()
 
@@ -128,10 +107,8 @@ class AppDelegate: RCTAppDelegate {
             try FS.copyFileFromUrl(url, toPath: destination.path)
             SolEmitter.sharedInstance.fileCopied(destinationFileName, destination.path, bundle)
           } else {
-            let tempFile = NSTemporaryDirectory() + fileName
-            // Copy non-image files to temp dir like before.
-            try FS.copyFileFromUrl(url, toPath: tempFile)
-            SolEmitter.sharedInstance.fileCopied(fileName, tempFile, bundle)
+            // Remember where the file is instead of copying it.
+            SolEmitter.sharedInstance.fileCopied(fileName, url.path, bundle)
           }
         } catch {
           let errorDesc = error.localizedDescription

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#24435A"/><stop offset="1" stop-color="#0C1B28"/></linearGradient>
+    <linearGradient id="mid" gradientUnits="userSpaceOnUse" x1="260" y1="110" x2="590" y2="450"><stop offset="0" stop-color="#92C8EC"/><stop offset="1" stop-color="#4788BB"/></linearGradient>
+    <linearGradient id="right" gradientUnits="userSpaceOnUse" x1="500" y1="110" x2="850" y2="440"><stop offset="0" stop-color="#77B1D9"/><stop offset="1" stop-color="#12659F"/></linearGradient>
+    <linearGradient id="low" gradientUnits="userSpaceOnUse" x1="80" y1="500" x2="510" y2="860"><stop offset="0" stop-color="#86BFE4"/><stop offset="1" stop-color="#1467A3"/></linearGradient>
+    <clipPath id="disc"><circle cx="470" cy="472" r="434"/></clipPath>
+  </defs>
+  <rect x="100" y="100" width="824" height="824" rx="186" fill="url(#tile)"/>
+  <g transform="translate(512 512) scale(.66) translate(-470 -472)">
+    <!-- Fills the gap in the ring, out to its outer edge -->
+    <path d="M470 472H16A454 454 0 0 1 79.2 240.9Z" fill="#CBEAFF"/>
+    <g clip-path="url(#disc)">
+      <rect x="0" y="0" width="930" height="472" fill="#CBEAFF"/>
+      <path d="M205 472C208 300 262 170 370 60H440C525 190 575 325 578 472Z" fill="url(#mid)"/>
+      <path d="M440 20C525 190 575 325 578 472H930V20Z" fill="url(#right)"/>
+      <path d="M0 472H578C576 590 555 690 490 930H0Z" fill="url(#low)"/>
+      <path d="M578 472C576 590 555 700 478 930H930V472Z" fill="#2C4D63"/>
+    </g>
+    <g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M105 256A424 424 0 1 1 46 472H772" stroke-width="60"/>
+      <path d="M442 62C527 190 576 325 579 472C577 580 562 680 528 764" stroke-width="50"/>
+    </g>
+  </g>
+</svg>

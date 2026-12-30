@@ -72,13 +72,18 @@
 		70EA99EA2794967E008E54FD /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70EA99E92794967E008E54FD /* AppDelegate.swift */; };
 		70EFF77428D5F732009FE998 /* DoNotDisturb.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70EFF77328D5F732009FE998 /* DoNotDisturb.swift */; };
 		70FEADF529E496BC008B5F36 /* processes.mm in Sources */ = {isa = PBXBuildFile; fileRef = 70FEADF429E496BC008B5F36 /* processes.mm */; };
+		A71A50012F8A7B9D00B36D69 /* FileMatcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = A71A51012F8A7B9D00B36D69 /* FileMatcher.swift */; };
+		A71A50022F8A7B9D00B36D69 /* FileEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = A71A51022F8A7B9D00B36D69 /* FileEntry.swift */; };
+		A71A50032F8A7B9D00B36D69 /* SpotlightSearch.swift in Sources */ = {isa = PBXBuildFile; fileRef = A71A51032F8A7B9D00B36D69 /* SpotlightSearch.swift */; };
+		A71A50042F8A7B9D00B36D69 /* FileOperations.swift in Sources */ = {isa = PBXBuildFile; fileRef = A71A51042F8A7B9D00B36D69 /* FileOperations.swift */; };
+		A71A50052F8A7B9D00B36D69 /* FileBrowserBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = A71A51052F8A7B9D00B36D69 /* FileBrowserBridge.swift */; };
 		AA45E5A772F1EC270ADCC02C /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 8893925B66AC7320A4EB378E /* PrivacyInfo.xcprivacy */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		1194CEEB2780EBB1CE91CBEB /* libPods-macOS.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = "libPods-macOS.a"; sourceTree = BUILT_PRODUCTS_DIR; };
 		434AA4134E3E6A10DF347D75 /* Pods-macOS.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-macOS.debug.xcconfig"; path = "Target Support Files/Pods-macOS/Pods-macOS.debug.xcconfig"; sourceTree = "<group>"; };
-		514201492437B4B30078DB4F /* sol-debug.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "sol-debug.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		514201492437B4B30078DB4F /* Atlas-debug.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "Atlas-debug.app"; sourceTree = BUILT_PRODUCTS_DIR; };
 		514201512437B4B40078DB4F /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		514201542437B4B40078DB4F /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; name = Base; path = Base.lproj/Main.storyboard; sourceTree = "<group>"; };
 		514201562437B4B40078DB4F /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
@@ -158,6 +163,11 @@
 		70FEADF629E496D1008B5F36 /* processes.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = processes.h; sourceTree = "<group>"; };
 		8893925B66AC7320A4EB378E /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		95E8C102E7DEC7DFB286A43C /* Pods-macOS.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-macOS.release.xcconfig"; path = "Target Support Files/Pods-macOS/Pods-macOS.release.xcconfig"; sourceTree = "<group>"; };
+		A71A51012F8A7B9D00B36D69 /* FileMatcher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileMatcher.swift; sourceTree = "<group>"; };
+		A71A51022F8A7B9D00B36D69 /* FileEntry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileEntry.swift; sourceTree = "<group>"; };
+		A71A51032F8A7B9D00B36D69 /* SpotlightSearch.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpotlightSearch.swift; sourceTree = "<group>"; };
+		A71A51042F8A7B9D00B36D69 /* FileOperations.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileOperations.swift; sourceTree = "<group>"; };
+		A71A51052F8A7B9D00B36D69 /* FileBrowserBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FileBrowserBridge.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -271,6 +281,11 @@
 			isa = PBXGroup;
 			children = (
 				70A198F92F8A7B9D00B36D69 /* FileSearchIndex.swift */,
+				A71A51012F8A7B9D00B36D69 /* FileMatcher.swift */,
+				A71A51022F8A7B9D00B36D69 /* FileEntry.swift */,
+				A71A51032F8A7B9D00B36D69 /* SpotlightSearch.swift */,
+				A71A51042F8A7B9D00B36D69 /* FileOperations.swift */,
+				A71A51052F8A7B9D00B36D69 /* FileBrowserBridge.swift */,
 				70A198FA2F8A7B9D00B36D69 /* FileSearchIndexer.swift */,
 				70A198FB2F8A7B9D00B36D69 /* FileSearchIndexObjC.swift */,
 				7062E8342EA5331D008A9B69 /* FolderWatcherJSI.h */,
@@ -333,7 +348,7 @@
 		83CBBA001A601CBA00E9B192 /* Products */ = {
 			isa = PBXGroup;
 			children = (
-				514201492437B4B30078DB4F /* sol-debug.app */,
+				514201492437B4B30078DB4F /* Atlas-debug.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -366,7 +381,7 @@
 				7065EBBE2CDB8C2B008C0A74 /* LaunchAtLogin */,
 			);
 			productName = sol;
-			productReference = 514201492437B4B30078DB4F /* sol-debug.app */;
+			productReference = 514201492437B4B30078DB4F /* Atlas-debug.app */;
 			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
@@ -570,12 +585,10 @@
 			);
 			inputPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-macOS/Pods-macOS-frameworks.sh",
-				"${PODS_ROOT}/Sparkle/Sparkle.framework",
 				"${PODS_ROOT}/hermes-engine/destroot/Library/Frameworks/macosx/hermes.framework",
 			);
 			name = "[CP] Embed Pods Frameworks";
 			outputPaths = (
-				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/Sparkle.framework",
 				"${TARGET_BUILD_DIR}/${FRAMEWORKS_FOLDER_PATH}/hermes.framework",
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -625,6 +638,11 @@
 				70AAC12029F7AB9B004AD3E7 /* GradientView.m in Sources */,
 				70A198FD2F8A7B9D00B36D69 /* FileSearchIndexObjC.swift in Sources */,
 				70A198FE2F8A7B9D00B36D69 /* FileSearchIndex.swift in Sources */,
+				A71A50012F8A7B9D00B36D69 /* FileMatcher.swift in Sources */,
+				A71A50022F8A7B9D00B36D69 /* FileEntry.swift in Sources */,
+				A71A50032F8A7B9D00B36D69 /* SpotlightSearch.swift in Sources */,
+				A71A50042F8A7B9D00B36D69 /* FileOperations.swift in Sources */,
+				A71A50052F8A7B9D00B36D69 /* FileBrowserBridge.swift in Sources */,
 				70A199002F8A7B9D00B36D69 /* FileSearchIndexer.swift in Sources */,
 				70A25D472D33B4D600165270 /* HotKeyManager.swift in Sources */,
 				700A18D8279DBBE40096C830 /* ApplicationSearcher.swift in Sources */,
@@ -677,7 +695,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEAD_CODE_STRIPPING = NO;
-				DEVELOPMENT_TEAM = 24CMR7378R;
+				DEVELOPMENT_TEAM = "";
 				ENABLE_HARDENED_RUNTIME = YES;
 				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = "i386 arm64";
 				INFOPLIST_FILE = "sol-macos/Info.plist";
@@ -693,8 +711,9 @@
 					"-ObjC",
 					"-lc++",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.ospfranco.sol.debug;
-				PRODUCT_NAME = "sol-debug";
+				PRODUCT_BUNDLE_IDENTIFIER = com.anishsgoel.atlas.debug;
+				PRODUCT_MODULE_NAME = sol_debug;
+				PRODUCT_NAME = "Atlas-debug";
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SDKROOT = macosx;
 				SWIFT_ACTIVE_COMPILATION_SETTINGS = DEBUG;
@@ -717,7 +736,7 @@
 				CODE_SIGN_STYLE = Automatic;
 				CURRENT_PROJECT_VERSION = 1;
 				DEAD_CODE_STRIPPING = NO;
-				DEVELOPMENT_TEAM = 24CMR7378R;
+				DEVELOPMENT_TEAM = "";
 				ENABLE_HARDENED_RUNTIME = YES;
 				"EXCLUDED_ARCHS[sdk=iphonesimulator*]" = "i386 arm64";
 				INFOPLIST_FILE = "sol-macos/Info.plist";
@@ -732,8 +751,9 @@
 					"-ObjC",
 					"-lc++",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = com.ospfranco.sol;
-				PRODUCT_NAME = sol;
+				PRODUCT_BUNDLE_IDENTIFIER = com.anishsgoel.atlas;
+				PRODUCT_MODULE_NAME = sol;
+				PRODUCT_NAME = Atlas;
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				SDKROOT = macosx;
 				SWIFT_ACTIVE_COMPILATION_SETTINGS = "";

@@ -2,6 +2,7 @@ import * as Sentry from "@sentry/react-native";
 import { Assets } from "assets";
 import { Parser } from "expr-eval";
 import { CONSTANTS } from "lib/constants";
+import { FILE_PREFIX, toFileQuery } from "lib/fileQuery";
 import type { EmojiSkinTone } from "lib/emojiSkinTones";
 import { normalizeEmojiSkinTone } from "lib/emojiSkinTones";
 import { solNative } from "lib/SolNative";
@@ -341,9 +342,14 @@ export const createUIStore = (root: IRootStore) => {
 				store.getApps();
 				store.migrateCustomItems();
 			} else {
+				// First launch, so there is no config to apply yet
 				runInAction(() => {
 					store.focusedWidget = Widget.ONBOARDING;
+					store.searchFolders = defaultSearchFolders;
+					store.username = solNative.userName();
 				});
+				solNative.updateHotkeys(toJS(store.shortcuts));
+				store.getApps();
 			}
 		} finally {
 			isHydrating = false;
@@ -453,7 +459,6 @@ export const createUIStore = (root: IRootStore) => {
 		apps: [] as Item[],
 		isLoading: false,
 		isIndexing: false,
-		indexedFileResults: [] as Item[],
 		translationResults: [] as string[],
 		frequencies: {} as Record<string, number>,
 		selectionTimestamps: {} as Record<string, number>,
@@ -496,31 +501,6 @@ export const createUIStore = (root: IRootStore) => {
 		//   \_____\___/|_| |_| |_| .__/ \__,_|\__\___|\__,_|
 		//                        | |
 		//                        |_|
-		get files(): Item[] {
-			return store.indexedFileResults;
-		},
-		runFileSearch: async (query: string) => {
-			if (!query || store.focusedWidget !== Widget.FILE_SEARCH) {
-				runInAction(() => {
-					store.indexedFileResults = [];
-					store.isLoading = false;
-				});
-				return;
-			}
-			runInAction(() => {
-				store.isLoading = true;
-			});
-			const results = await solNative.searchFilesIndexed(query);
-			runInAction(() => {
-				store.indexedFileResults = results.map((f) => ({
-					id: f.path,
-					type: ItemType.FILE,
-					name: f.name,
-					url: f.path,
-				}));
-				store.isLoading = false;
-			});
-		},
 		get items(): Item[] {
 			const allItems = [
 				...store.apps,
@@ -736,6 +716,23 @@ export const createUIStore = (root: IRootStore) => {
 			store.focusedWidget = widget;
 		},
 		setQuery: (query: string) => {
+			const inFiles = store.focusedWidget === Widget.FILE_SEARCH;
+			if (inFiles && root.files.mode !== "list") {
+				// The input is borrowed, for example to type a new file name
+				store.query = query;
+				store.selectedIndex = 0;
+				return;
+			}
+			if (inFiles || store.focusedWidget === Widget.SEARCH) {
+				const fileQuery = toFileQuery(query);
+				if (fileQuery !== null) {
+					query = fileQuery;
+					store.focusedWidget = Widget.FILE_SEARCH;
+				} else if (inFiles) {
+					store.focusedWidget = Widget.SEARCH;
+				}
+			}
+
 			store.query = query.replace("\n", " ");
 			store.selectedIndex = 0;
 			store.temporaryResult = null;
@@ -818,7 +815,7 @@ export const createUIStore = (root: IRootStore) => {
 			const appsRecord: Record<string, Item> = {};
 
 			for (const { name, localizedName, url, isRunning } of apps) {
-				if (name === "sol") {
+				if (name === "Atlas") {
 					continue;
 				}
 
@@ -1139,31 +1136,25 @@ export const createUIStore = (root: IRootStore) => {
 
 		showFileSearch: () => {
 			store.focusWidget(Widget.FILE_SEARCH);
-			store.query = "";
+			store.setQuery(FILE_PREFIX);
 		},
 
 		addSearchFolder: (folder: string) => {
-			store.searchFolders.push(folder);
-			store.isIndexing = true;
-			void solNative.indexPaths([folder]).then(() => {
-				runInAction(() => {
-					store.isIndexing = false;
-				});
-			});
+			// The folder picker ends paths with a slash
+			const path = folder.replace(/(.)\/$/, "$1");
+			if (store.searchFolders.includes(path)) return;
+			store.searchFolders.push(path);
+			store.reindexAll();
 		},
 
 		removeSearchFolder: (folder: string) => {
 			store.searchFolders = store.searchFolders.filter((f) => f !== folder);
-			void solNative.removeIndexedPath(folder);
+			store.reindexAll();
 		},
 
 		reindexAll: () => {
-			solNative.clearIndex();
-			if (store.searchFolders.length === 0) return;
-			runInAction(() => {
-				store.isIndexing = true;
-			});
-			void solNative.indexPaths(toJS(store.searchFolders)).then(() => {
+			store.isIndexing = true;
+			void solNative.indexPaths(toJS(store.searchFolders)).finally(() => {
 				runInAction(() => {
 					store.isIndexing = false;
 				});
@@ -1364,21 +1355,8 @@ export const createUIStore = (root: IRootStore) => {
 			store.showUpcomingEvent && store.calendarEnabled,
 		);
 
-		if (store.searchFolders.length > 0) {
-			if (!solNative.hasIndexedContent()) {
-				runInAction(() => {
-					store.isIndexing = true;
-				});
-				void solNative.indexPaths(toJS(store.searchFolders)).then(() => {
-					runInAction(() => {
-						store.isIndexing = false;
-					});
-				});
-			} else {
-				// DB already populated — just start watching for changes
-				solNative.startWatchingPaths(toJS(store.searchFolders));
-			}
-		}
+		// Picks up whatever changed while the app was closed
+		store.reindexAll();
 	});
 
 	appareanceListener = Appearance.addChangeListener(store.onColorSchemeChange);

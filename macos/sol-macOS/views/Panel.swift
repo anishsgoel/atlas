@@ -1,4 +1,5 @@
 import Foundation
+import Quartz
 
 let appDelegate = NSApp.delegate as? AppDelegate
 
@@ -45,7 +46,27 @@ final class Panel: NSPanel, NSWindowDelegate {
 
   func windowDidResignKey(_ notification: Notification) {
     DispatchQueue.main.async {
+      // Clicking into the preview shouldn't dismiss the list behind it.
+      if QuickLookController.shared.isKey { return }
       PanelManager.shared.hideWindow()
     }
+  }
+
+  override func setIsVisible(_ visible: Bool) {
+    if !visible { QuickLookController.shared.close() }
+    super.setIsVisible(visible)
+  }
+
+  override func acceptsPreviewPanelControl(_ panel: QLPreviewPanel!) -> Bool {
+    return true
+  }
+
+  override func beginPreviewPanelControl(_ panel: QLPreviewPanel!) {
+    QuickLookController.shared.begin(panel)
+  }
+
+  override func endPreviewPanelControl(_ panel: QLPreviewPanel!) {
+    QuickLookController.shared.end(panel)
+    if isVisible { makeKey() }
   }
 }

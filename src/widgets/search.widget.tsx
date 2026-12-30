@@ -19,6 +19,7 @@ import {
 } from "react-native";
 import { useStore } from "store";
 import { ItemType, Widget } from "stores/ui.store";
+import { FileBrowser } from "./fileSearch.widget";
 import type { TemporaryResult } from "stores/ui.store.helpers";
 
 function TemporaryResultView({
@@ -273,6 +274,7 @@ const EmptyComponent = () => {
 export const SearchWidget: FC = observer(() => {
 	const store = useStore();
 	const focused = store.ui.focusedWidget === Widget.SEARCH;
+	const inFiles = store.ui.focusedWidget === Widget.FILE_SEARCH;
 	const selectedIndex = store.ui.selectedIndex;
 	const listRef = useRef<LegendListRef | null>(null);
 	const items = store.ui.searchItems;
@@ -289,14 +291,20 @@ export const SearchWidget: FC = observer(() => {
 	return (
 		<View
 			className={clsx({
-				"flex-1": !!store.ui.query,
+				"flex-1": !!store.ui.query || inFiles,
 			})}
 		>
 			<View className="flex-row items-center gap-2 px-3">
-				<MainInput className="flex-1" hideIcon />
+				<MainInput
+					className="flex-1"
+					hideIcon
+					placeholder={inFiles ? store.files.placeholder : undefined}
+				/>
 			</View>
 
-			{!!store.ui.query && (
+			{inFiles && <FileBrowser />}
+
+			{!!store.ui.query && !inFiles && (
 				<>
 					<LoadingBar />
 					<LegendList

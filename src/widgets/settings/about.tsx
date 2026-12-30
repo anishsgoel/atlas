@@ -17,10 +17,10 @@ export const About = observer(() => {
         }}
       />
       <View className="gap-2 items-center">
-        <Text className="text-3xl">Sol</Text>
+        <Text className="text-3xl">Atlas</Text>
         <Text className="darker-text text-xxs">{packageInfo.version}</Text>
         <View className="flex-row items-center gap-2">
-          <Text className="">by</Text>
+          <Text className="">based on Sol by</Text>
           <Image source={Assets.OSP} className="h-6 w-6 rounded-full" />
           <Text className="">ospfranco</Text>
         </View>

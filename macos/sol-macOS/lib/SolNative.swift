@@ -292,6 +292,10 @@ class SolNative: RCTEventEmitter {
     ClipboardHelper.pasteImageFileToFrontmostApp(path)
   }
 
+  @objc func pasteFileToFrontmostApp(_ path: String) {
+    ClipboardHelper.pasteFileToFrontmostApp(path)
+  }
+
   @objc func insertToFrontmostApp(_ content: String) {
     ClipboardHelper.insertToFrontmostApp(content)
   }
@@ -318,10 +322,6 @@ class SolNative: RCTEventEmitter {
 
   @objc func turnOffEnterListener() {
     HotKeyManager.shared.catchEnterPress = false
-  }
-
-  @objc func checkForUpdates() {
-    appDelegate?.checkForUpdates()
   }
 
   @objc func setWindowRelativeSize(_ relative: NSNumber) {

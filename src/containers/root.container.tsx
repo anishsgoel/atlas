@@ -8,7 +8,6 @@ import {Widget} from 'stores/ui.store'
 import {ClipboardWidget} from 'widgets/clipboard.widget'
 import {CreateItemWidget} from 'widgets/createItem.widget'
 import {EmojisWidget} from 'widgets/emojis.widget'
-import {FileSearchWidget} from 'widgets/fileSearch.widget'
 import {OnboardingWidget} from 'widgets/onboarding.widget'
 import {ProcessesWidget} from 'widgets/processes.widget'
 import {ScratchpadWidget} from 'widgets/scratchpad.widget'
@@ -27,6 +26,7 @@ export const RootContainer = observer(() => {
       className={clsx('dark:bg-gray-900/10', {
         fullWindow:
           !!store.ui.query ||
+          widget === Widget.FILE_SEARCH ||
           (calendarVisible && store.calendar.events.length > 0),
       })}>
       <SearchWidget />
@@ -37,13 +37,6 @@ export const RootContainer = observer(() => {
     </View>
   )
 
-  if (widget === Widget.FILE_SEARCH) {
-    subWindow = (
-      <View className="fullWindow">
-        <FileSearchWidget />
-      </View>
-    )
-  }
   if (widget === Widget.CLIPBOARD) {
     subWindow = (
       <View className="fullWindow">

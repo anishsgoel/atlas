@@ -41,11 +41,21 @@ export const createKeystrokeStore = (root: IRootStore) => {
 			keyCode,
 			meta,
 			shift,
+			alt,
 		}: {
 			keyCode: number;
 			meta: boolean;
 			shift: boolean;
+			alt?: boolean;
 		}) => {
+			if (
+				root.ui.focusedWidget === Widget.FILE_SEARCH &&
+				!root.ui.confirmDialogShown &&
+				root.files.handleKey({ keyCode, meta, shift, alt })
+			) {
+				return;
+			}
+
 			switch (keyCode) {
 				// "j" / "n" keys - simulate a down key press
 				case 38:
@@ -77,7 +87,12 @@ export const createKeystrokeStore = (root: IRootStore) => {
 
 					if (root.ui.focusedWidget === Widget.CLIPBOARD) {
 						if (shift) {
-							root.clipboard.deleteItem(root.ui.selectedIndex);
+							// The visible list may be filtered, so go by id
+							const entry =
+								root.clipboard.clipboardItems[root.ui.selectedIndex];
+							root.clipboard.deleteItem(
+								root.clipboard.items.findIndex((i) => i.id === entry?.id),
+							);
 						}
 						return;
 					}
@@ -126,24 +141,6 @@ export const createKeystrokeStore = (root: IRootStore) => {
 
 					root.ui.setHistoryPointer(0);
 					switch (root.ui.focusedWidget) {
-						case Widget.FILE_SEARCH: {
-							const file = root.ui.files[root.ui.selectedIndex];
-							if (file?.url) {
-								if (shift) {
-									const filePath = file.url;
-									const directoryPath = filePath.substring(
-										0,
-										filePath.lastIndexOf("/"),
-									);
-									solNative.openFinderAt(directoryPath);
-								} else {
-									solNative.openFile(file.url);
-									solNative.hideWindow();
-								}
-							}
-							break;
-						}
-
 						case Widget.PROCESSES: {
 							const process =
 								root.processes.filteredProcesses[root.ui.selectedIndex];
@@ -165,8 +162,8 @@ export const createKeystrokeStore = (root: IRootStore) => {
 							const entry =
 								root.clipboard.clipboardItems[root.ui.selectedIndex];
 
-							const originalIndex = root.clipboard.clipboardItems.findIndex(
-								(e) => entry === e,
+							const originalIndex = root.clipboard.items.findIndex(
+								(e) => entry?.id === e.id,
 							);
 
 							root.clipboard.popToTop(originalIndex);
@@ -182,6 +179,8 @@ export const createKeystrokeStore = (root: IRootStore) => {
 								} else {
 									if (isImageClipboardPath(entry.url)) {
 										solNative.pasteImageToFrontmostApp(entry.url as string);
+									} else if (entry.url && solNative.exists(entry.url)) {
+										solNative.pasteFileToFrontmostApp(entry.url);
 									} else {
 										solNative.pasteToFrontmostApp(entry.text);
 									}
@@ -680,7 +679,7 @@ export const createKeystrokeStore = (root: IRootStore) => {
 						case Widget.CLIPBOARD: {
 							root.ui.selectedIndex = Math.min(
 								root.ui.selectedIndex + 1,
-								root.clipboard.items.length - 1,
+								root.clipboard.clipboardItems.length - 1,
 							);
 							break;
 						}
@@ -744,13 +743,6 @@ export const createKeystrokeStore = (root: IRootStore) => {
 							break;
 						}
 
-						case Widget.FILE_SEARCH: {
-							root.ui.selectedIndex = Math.min(
-								root.ui.selectedIndex + 1,
-								root.ui.files.length - 1,
-							);
-							break;
-						}
 					}
 					break;
 				}

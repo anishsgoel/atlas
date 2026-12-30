@@ -1,4 +1,5 @@
 import { NativeEventEmitter, NativeModules } from "react-native";
+import type { FileEntry } from "./fileQuery";
 
 class SolNative extends NativeEventEmitter {
 	openFile: (path: string) => void;
@@ -48,7 +49,6 @@ class SolNative extends NativeEventEmitter {
 	turnOffVerticalArrowsListeners: () => void;
 	turnOnEnterListener: () => void;
 	turnOffEnterListener: () => void;
-	checkForUpdates: () => void;
 	setWindowRelativeSize: (relativeSize: number) => void;
 	resetWindowSize: typeof global.__SolProxy.resetWindowSize;
 	setWindowHeight: typeof global.__SolProxy.setHeight;
@@ -62,12 +62,7 @@ class SolNative extends NativeEventEmitter {
 	resizeRightThird: () => void;
 	resizeLeftTwoThirds: () => void;
 	resizeRightTwoThirds: () => void;
-	searchFilesIndexed: typeof global.__SolProxy.searchFilesIndexed;
-	hasIndexedContent: typeof global.__SolProxy.hasIndexedContent;
 	indexPaths: typeof global.__SolProxy.indexPaths;
-	startWatchingPaths: typeof global.__SolProxy.startWatchingPaths;
-	removeIndexedPath: typeof global.__SolProxy.removeIndexedPath;
-	clearIndex: typeof global.__SolProxy.clearIndex;
 	setShowWindowOn: (on: "screenWithFrontmost" | "screenWithCursor") => void;
 	useBackgroundOverlay: (v: boolean) => void;
 	toggleDND: () => void;
@@ -108,6 +103,31 @@ class SolNative extends NativeEventEmitter {
 	createFolderWatcher: typeof global.__SolProxy.createFolderWatcher;
 	focusDate: (dateISO: string) => void;
 	setUpcomingEventEnabled: (enabled: boolean) => void;
+
+	// File browser, see FileBrowserBridge.swift
+	pasteFileToFrontmostApp: (path: string) => void;
+	setFileBrowserKeys: (active: boolean, left: boolean, right: boolean) => void;
+	listFolder: (path: string, showHidden: boolean) => Promise<FileEntry[]>;
+	searchFiles: (
+		text: string,
+		options: {
+			scope: "index" | "name" | "contents" | "tags";
+			kind?: "folder" | "file";
+			extensions: string[];
+		},
+	) => Promise<FileEntry[]>;
+	describeFiles: (paths: string[]) => Promise<FileEntry[]>;
+	changeFiles: (
+		operation: string,
+		paths: string[],
+		argument: string,
+	) => Promise<string[] | string | null>;
+	appsForFile: (path: string) => Promise<{ name: string; path: string }[]>;
+	performFileAction: (
+		action: string,
+		paths: string[],
+		argument: string,
+	) => void;
 
 	// Constants
 	accentColor: string;
@@ -158,7 +178,6 @@ class SolNative extends NativeEventEmitter {
 			module.turnOffHorizontalArrowsListeners;
 		this.turnOnVerticalArrowsListeners = module.turnOnVerticalArrowsListeners;
 		this.turnOffVerticalArrowsListeners = module.turnOffVerticalArrowsListeners;
-		this.checkForUpdates = module.checkForUpdates;
 		this.turnOnEnterListener = module.turnOnEnterListener;
 		this.turnOffEnterListener = module.turnOffEnterListener;
 		this.setWindowRelativeSize = module.setWindowRelativeSize;
@@ -174,12 +193,7 @@ class SolNative extends NativeEventEmitter {
 		this.resizeLeftTwoThirds = module.resizeLeftTwoThirds;
 		this.resizeRightTwoThirds = module.resizeRightTwoThirds;
 		this.toggleDND = module.toggleDND;
-		this.searchFilesIndexed = global.__SolProxy.searchFilesIndexed;
-		this.hasIndexedContent = global.__SolProxy.hasIndexedContent;
 		this.indexPaths = global.__SolProxy.indexPaths;
-		this.startWatchingPaths = global.__SolProxy.startWatchingPaths;
-		this.removeIndexedPath = global.__SolProxy.removeIndexedPath;
-		this.clearIndex = global.__SolProxy.clearIndex;
 
 		this.setWindowHeight = global.__SolProxy.setHeight;
 		this.resetWindowSize = global.__SolProxy.resetWindowSize;
@@ -234,6 +248,14 @@ class SolNative extends NativeEventEmitter {
 		this.getApplications = global.__SolProxy.getApplications;
 		this.setHyperKeyEnabled = module.setHyperKeyEnabled;
 		this.createFolderWatcher = global.__SolProxy.createFolderWatcher;
+		this.pasteFileToFrontmostApp = module.pasteFileToFrontmostApp;
+		this.setFileBrowserKeys = module.setFileBrowserKeys;
+		this.listFolder = module.listFolder;
+		this.searchFiles = module.searchFiles;
+		this.describeFiles = module.describeFiles;
+		this.changeFiles = module.changeFiles;
+		this.appsForFile = module.appsForFile;
+		this.performFileAction = module.performFileAction;
 		this.focusDate = global.__SolProxy.focusDate;
 		this.setUpcomingEventEnabled = module.setUpcomingEventEnabled;
 	}
