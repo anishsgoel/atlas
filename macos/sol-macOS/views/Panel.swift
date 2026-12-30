@@ -70,6 +70,12 @@ final class Panel: NSPanel, NSWindowDelegate {
     DispatchQueue.main.async {
       // Clicking into the preview shouldn't dismiss the list behind it.
       if QuickLookController.shared.isKey { return }
+      // macOS gives the keyboard to the app behind Atlas when a preview has
+      // finished opening or closing. Take it back, unless the user clicked away.
+      if self.isVisible, QuickLookController.shared.isSettling, NSEvent.pressedMouseButtons == 0 {
+        self.makeKey()
+        return
+      }
       PanelManager.shared.hideWindow()
     }
   }

@@ -171,18 +171,24 @@ final class QuickLookController: NSObject, QLPreviewPanelDataSource, QLPreviewPa
   static let shared = QuickLookController()
 
   private var urls: [URL] = []
+  private var lastToggle = Date.distantPast
+
+  /// True while the preview's opening or closing animation may still be running.
+  var isSettling: Bool { Date().timeIntervalSince(lastToggle) < 1.5 }
 
   var isVisible: Bool {
     QLPreviewPanel.sharedPreviewPanelExists() && QLPreviewPanel.shared().isVisible
   }
 
-  var isKey: Bool { isVisible && QLPreviewPanel.shared().isKeyWindow }
+  // The panel's own isKeyWindow can stay true after it has lost the keyboard
+  var isKey: Bool { isVisible && NSApp.keyWindow === QLPreviewPanel.shared() }
 
   func toggle(_ urls: [URL]) {
     if isVisible {
       close()
     } else if !urls.isEmpty, let panel = QLPreviewPanel.shared() {
       self.urls = urls
+      lastToggle = Date()
       panel.level = NSWindow.Level(rawValue: NSWindow.Level.floating.rawValue + 1)
       panel.orderFront(nil)
       panel.reloadData()
@@ -196,7 +202,9 @@ final class QuickLookController: NSObject, QLPreviewPanelDataSource, QLPreviewPa
   }
 
   func close() {
-    if isVisible { QLPreviewPanel.shared().orderOut(nil) }
+    guard isVisible else { return }
+    lastToggle = Date()
+    QLPreviewPanel.shared().orderOut(nil)
   }
 
   func begin(_ panel: QLPreviewPanel) {
