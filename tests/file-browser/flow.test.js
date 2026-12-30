@@ -1,5 +1,6 @@
 // Drives the real stores with keystrokes, with only the native side faked.
-import { beforeEach, expect, mock, test } from "bun:test";
+import { afterEach, beforeEach, expect, mock, test } from "bun:test";
+import { isObservable } from "mobx";
 
 globalThis.__DEV__ = false;
 globalThis.module = {};
@@ -58,10 +59,19 @@ const fakes = {
 	getEvents: async () => [],
 	indexPaths: async (paths) => calls.push(["indexPaths", paths]),
 };
+// MobX arrays and objects reach Swift as dictionaries and crash it
+const nativeErrors = [];
 const solNative = new Proxy(fakes, {
-	get: (target, name) =>
-		target[name] ?? ((...args) => void calls.push([name, ...args])),
+	get: (target, name) => {
+		const value = target[name] ?? ((...args) => void calls.push([name, ...args]));
+		if (typeof value !== "function") return value;
+		return (...args) => {
+			if (args.some((arg) => isObservable(arg))) nativeErrors.push(name);
+			return value(...args);
+		};
+	},
 });
+afterEach(() => expect(nativeErrors.splice(0)).toEqual([]));
 const component = () => null;
 mock.module("lib/SolNative", () => ({ solNative }));
 mock.module("../../src/lib/SolNative", () => ({ solNative }));

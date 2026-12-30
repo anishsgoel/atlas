@@ -254,7 +254,12 @@ export const createFilesStore = (root: IRootStore) => {
 		) => {
 			root.ui.isLoading = true;
 			try {
-				const result = await solNative.changeFiles(operation, paths, argument);
+				// A MobX array would reach Swift as a dictionary and crash the app
+				const result = await solNative.changeFiles(
+					operation,
+					toJS(paths),
+					argument,
+				);
 				solNative.showToast(`${done(result as string[])} · ⌘Z to undo`, "success");
 				runInAction(() => {
 					store.buffer = store.buffer.filter((path) => !paths.includes(path));
@@ -286,7 +291,7 @@ export const createFilesStore = (root: IRootStore) => {
 			paths.forEach(store.remember);
 			store.buffer = store.buffer.filter((path) => !paths.includes(path));
 			solNative.hideWindow();
-			solNative.performFileAction(action, paths, argument);
+			solNative.performFileAction(action, toJS(paths), argument);
 		},
 		open: () => {
 			const file = store.selected;
